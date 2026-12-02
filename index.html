@@ -9,7 +9,7 @@
    IDEA: quadro de afixação — folhas A4 presas lado a lado
    PICTURE: as próprias páginas dos documentos, brancas sobre fundo escuro
    COLOUR and TYPE: grafite escuro, papel branco, um azul de destaque; fontes de sistema (TV sem internet garantida)
-   LAYOUT: palco fixo 1920x1080 escalado ao ecrã; grelha 4x2 em flexbox (webOS 3.5 = Chromium 38, sem CSS Grid nem ES6) */
+   LAYOUT: palco fixo 1920x1080 escalado ao ecrã; 4 colunas (título + 2 linhas) em flexbox (webOS 3.5 = Chromium 38, sem CSS Grid nem ES6) */
 html,body{margin:0;padding:0;width:100%;height:100%;background:#0f1317;overflow:hidden}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
 body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:#fff}
@@ -24,29 +24,34 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 .logo{height:64px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 .logo img{height:64px;width:auto;display:block}
 .logo .wm{display:none;font-size:34px;font-weight:800;letter-spacing:2px;color:#ffffff;padding:8px 16px;border:3px solid #1e9be0}
-.grid{position:absolute;left:24px;right:24px;top:112px;bottom:24px}
-.row{display:-webkit-flex;display:flex;height:468px}
-.row+.row{margin-top:16px}
-.slot{-webkit-flex:1;flex:1;margin-left:16px;position:relative;background:#1a2027;border-radius:6px;overflow:hidden}
-.slot:first-child{margin-left:0}
-.slot.page{display:block;padding:0}
-.cap{position:absolute;left:0;right:0;top:0;height:54px;padding:0 16px;background:#1e9be0;color:#fff;font-size:22px;font-weight:700;line-height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{position:absolute;left:24px;right:24px;top:112px;bottom:24px;display:-webkit-flex;display:flex}
+/* Coluna: título em cima + 2 slots (linha 1 e linha 2), posicionados em absoluto (robusto no Chromium 38 da TV) */
+.col{-webkit-flex:1;flex:1;position:relative;margin-left:16px}
+.col:first-child{margin-left:0}
+.vsep{-webkit-flex:none;flex:none;width:3px;margin:0 22px;background:#3a4652;border-radius:2px}
+.vsep+.col{margin-left:0}
+.chead{position:absolute;left:0;right:0;top:0;height:72px;padding:0 18px;background:#1a2027;border-bottom:5px solid #1e9be0;border-radius:6px 6px 0 0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:24px;line-height:1.15;font-weight:700;overflow:hidden}
+.slot{position:absolute;left:0;right:0;background:#1a2027;border-radius:6px;overflow:hidden}
+.slot.r1{top:84px;height:424px}
+.slot.r2{top:520px;bottom:0}
+.cap{position:absolute;left:0;right:0;top:0;height:44px;padding:0 14px;background:#263039;color:#cfe6f5;font-size:19px;font-weight:700;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* A página ajusta-se sempre ao slot (contain): nunca corta nem deforma, em qualquer ecrã */
 .pic{position:absolute;left:10px;right:10px;top:10px;bottom:10px;background-repeat:no-repeat;background-position:center center;-webkit-background-size:contain;background-size:contain}
-.slot.page.t .pic{top:64px}
+.slot.t .pic{top:54px}
 .pic.load{background-image:none}
 .pic.load:after{content:"A carregar…";position:absolute;left:0;right:0;top:50%;margin-top:-12px;text-align:center;font-size:20px;color:#5d6b78}
-.vsep{-webkit-flex:none;flex:none;width:3px;margin:0 22px 0 22px;background:#3a4652;border-radius:2px}
-.row+.row .vsep{margin-top:-16px}
-.vsep+.slot{margin-left:0}
-.pg{position:absolute;right:10px;bottom:10px;background:#1e9be0;color:#fff;font-size:17px;font-weight:700;padding:4px 10px;border-radius:4px}
-.slot.doc{padding:32px 30px;border-left:8px solid #1e9be0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.doc .n{font-size:20px;color:#1e9be0;font-weight:700}
-.doc h2{margin:14px 0 0;font-size:34px;line-height:1.12;font-weight:700}
-.doc .meta{margin-top:auto;font-size:19px;color:#9fb0bf;line-height:1.5}
 .slot.err{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;padding:24px;font-size:20px;color:#9fb0bf;line-height:1.4}
 .slot.err b{display:block;color:#fff;font-size:22px;margin-bottom:8px}
 .slot.empty{background:transparent;border:2px dashed #232a31}
+/* Destaque: uma página em ecrã inteiro, para leitura */
+#zoom{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#0b0e11;display:none;z-index:10}
+#zoom.on{display:block}
+#zoom .zt{position:absolute;left:40px;top:40px;width:420px;font-size:40px;line-height:1.15;font-weight:700}
+#zoom .zs{display:block;margin-top:14px;font-size:24px;font-weight:400;color:#9fb0bf}
+#zoom .zp{position:absolute;left:480px;right:480px;top:12px;bottom:12px;background-repeat:no-repeat;background-position:center center;-webkit-background-size:contain;background-size:contain}
+#zoom .zb{position:absolute;left:40px;bottom:40px;width:420px;height:6px;background:#232a31;border-radius:3px;overflow:hidden}
+#zoom .zb i{display:block;height:100%;width:0;background:#1e9be0}
+.slot.page{cursor:pointer}
 .dots{position:absolute;left:0;right:0;bottom:4px;text-align:center}
 .dots i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#2c353e;margin:0 5px}
 .dots i.on{background:#1e9be0}
@@ -59,7 +64,7 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
       <h1>Informação aos Trabalhadores</h1>
       <p>Segurança e Saúde no Trabalho</p>
     </div>
-  <div class="clk"><b id="hh">--:--</b><span id="dd"></span></div>
+    <div class="clk"><b id="hh">--:--</b><span id="dd"></span></div>
     <a class="logo" href="index3.html">
       <img id="logo" alt="SOMENGIL" src="https://res.cloudinary.com/dlkkjtgvy/image/upload/v1780388780/somengil_logo_white_ofh0xi.png">
       <span class="wm" id="wm">SOMENGIL</span>
@@ -71,38 +76,48 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 <script>
 (function(){
   /* =====================================================================
-     CONFIGURAÇÃO DOS 8 SLOTS  (ordem: linha 1 da esquerda para a direita,
-     depois linha 2). Edite APENAS este bloco.
+     CONFIGURAÇÃO — 4 COLUNAS, cada uma com:  título | linha 1 | linha 2
+     Edite APENAS este bloco.
 
-     Cada slot pode ser:
-       { drive: "link do Google Drive" }                  -> página sem título
-       { drive: "link do Google Drive", titulo: "Texto" } -> página com barra de título
-       { titulo: "Texto", sub: "Texto pequeno" }          -> cartão de título (sem link)
+     Cada linha (slot) pode ser:
+       { drive: "link do Google Drive" }                  -> página
+       { drive: "link do Google Drive", titulo: "Texto" } -> página com subtítulo
        null                                               -> slot vazio
-
-     A coluna 4 (slots 4 e 8) é independente e fica separada por uma linha
-     vertical (ver SEPARAR_ANTES_COLUNA).
 
      Regras para os links do Drive:
        - cada ficheiro = UMA página (PDF de 1 página, JPG ou PNG);
        - partilha: "Qualquer pessoa com o link" -> Leitor;
        - qualquer formato de link serve (…/file/d/ID/view, ?id=ID, …).
      ===================================================================== */
-  var SLOTS = [
-    { titulo: "Riscos e Segurança no Trabalho na Era Digital", sub: "Documento 1" },
-    { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing" },
-    { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing" },
-    { drive: "https://drive.google.com/file/d/1veRuuNZGiOoqaKESuEqgj-B6iLXnYEDA/view?usp=sharing", titulo: "Classificação de Riscos" },   /* coluna independente */
+  var COLUNAS = [
+    { titulo: "Classificação e Avaliação de Riscos",                    /* coluna 1 */
+      linhas: [
+        { drive: "https://drive.google.com/file/d/1veRuuNZGiOoqaKESuEqgj-B6iLXnYEDA/view?usp=sharing", titulo: "Classificação de Riscos" },
+        { drive: "https://drive.google.com/file/d/1yxONchfY_i5rInj9Op04Qpqu8bR8br1U/view?usp=sharing", titulo: "Avaliação de Riscos" }
+      ] },
 
-    { titulo: "Lesões Musculoesqueléticas", sub: "Documento 2" },
-    { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing" },
-    { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" },
-    { drive: "https://drive.google.com/file/d/1yxONchfY_i5rInj9Op04Qpqu8bR8br1U/view?usp=sharing", titulo: "Avaliação de Riscos" }    /* coluna independente */
+    { titulo: "Riscos e Segurança no Trabalho na Era Digital",          /* coluna 2 */
+      linhas: [
+        { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing" },
+        { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing" }
+      ] },
+
+    { titulo: "Lesões Musculoesqueléticas",                             /* coluna 3 */
+      linhas: [
+        { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing" },
+        { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" }
+      ] },
+
+    { titulo: "Título da coluna 4",                                     /* coluna 4 */
+      linhas: [
+        null,
+        null
+      ] }
   ];
-  var COLS = 4, ROWS = 2;
-  var SEPARAR_ANTES_COLUNA = 4;  /* linha vertical antes desta coluna (0 = sem linha) */
-  var LARGURA_IMG = 1600;      /* resolução pedida ao Drive (px) */
-  var RECARREGAR_MIN = 30;     /* atualiza as imagens a cada X minutos */
+  var SEPARAR_ANTES_COLUNA = 2;  /* linha vertical antes desta coluna (0 = sem linha) */
+  var DESTAQUE_S = 15;           /* cada página aparece em ecrã inteiro durante X s (0 = desligado) */
+  var GRELHA_S   = 20;           /* tempo da grelha entre destaques (s) */
+  var RECARREGAR_MIN = 30;       /* atualiza as imagens a cada X minutos */
   /* ================== FIM DA CONFIGURAÇÃO ================== */
 
   var lg = document.getElementById('logo');
@@ -118,44 +133,106 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
   }
 
   function render(){
+    paginas = [];
     var html = '', fila = [], stamp = Math.floor(new Date().getTime()/60000);
-    for (var r=0; r<ROWS; r++){
-      html += '<div class="row">';
-      for (var c=0; c<COLS; c++){
-        var i = r*COLS + c, s = SLOTS[i];
-        if (SEPARAR_ANTES_COLUNA && c === SEPARAR_ANTES_COLUNA-1) html += '<div class="vsep"></div>';
-        if (!s) { html += '<div class="slot empty"></div>'; continue; }
-        if (!s.drive && s.titulo) {
-          html += '<div class="slot doc"><div class="n">'+esc(s.sub||'')+'</div><h2>'+esc(s.titulo)+'</h2></div>';
-          continue;
-        }
+    for (var c=0; c<COLUNAS.length; c++){
+      var col = COLUNAS[c] || {};
+      if (SEPARAR_ANTES_COLUNA && c === SEPARAR_ANTES_COLUNA-1) html += '<div class="vsep"></div>';
+      html += '<div class="col"><div class="chead">'+esc(col.titulo||'')+'</div>';
+      for (var r=0; r<2; r++){
+        var s = (col.linhas||[])[r], i = c*2 + r, cls = 'slot r'+(r+1);
+        var nome = 'Coluna '+(c+1)+' · linha '+(r+1);
+        if (!s) { html += '<div class="'+cls+' empty"></div>'; continue; }
         var id = driveId(s.drive);
-        if (!id) { html += '<div class="slot err"><div><b>Slot '+(i+1)+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
-        var src = 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+LARGURA_IMG+'&t='+stamp;
+        if (!id) { html += '<div class="'+cls+' err"><div><b>'+nome+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
         var cap = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
-        html += '<div class="slot page'+(s.titulo?' t':'')+'" id="s'+i+'">'+cap+'<div class="pic load" id="p'+i+'"></div></div>';
-        fila.push([i, src]);
+        html += '<div class="'+cls+(s.titulo?' t':'')+'" id="s'+i+'" data-nome="'+nome+'">'+cap+'<div class="pic load" id="p'+i+'"></div></div>';
+        fila.push([i, id]);
+        paginas.push({i:i, id:id, col:col.titulo||'', sub:s.titulo||'', linha:r+1});
       }
       html += '</div>';
     }
     document.getElementById('grid').innerHTML = html;
+    STAMP = stamp;
     for (var k=0; k<fila.length; k++) carregar(fila[k][0], fila[k][1]);
   }
 
-  /* Carrega a imagem do Drive e só depois a coloca como fundo ajustado ao slot */
-  function carregar(i, src){
+  var STAMP = 0, ESCALA = 1, paginas = [];
+
+  /* Pede ao Drive a imagem JÁ no tamanho real em pixéis do ecrã.
+     O redimensionamento feito pelo Google é muito mais nítido do que o
+     do browser da TV (que perde o texto pequeno ao reduzir imagens grandes). */
+  function urlDrive(id, alturaCss){
+    var px = alturaCss * ESCALA * (window.devicePixelRatio || 1);
+    px = Math.min(2400, Math.max(400, Math.ceil(px/100)*100));
+    return 'https://drive.google.com/thumbnail?id='+id+'&sz=h'+px+'&t='+STAMP;
+  }
+
+  function carregar(i, id){
+    var p = document.getElementById('p'+i);
+    if (!p) return;
+    var src = urlDrive(id, p.clientHeight);
     var im = new Image();
     im.onload = function(){
-      var p = document.getElementById('p'+i);
-      if (p) { p.style.backgroundImage = 'url("'+src+'")'; p.className = 'pic'; }
+      var q = document.getElementById('p'+i);
+      if (q) { q.style.backgroundImage = 'url("'+src+'")'; q.className = 'pic'; }
     };
     im.onerror = function(){ slotErro(i); };
     im.src = src;
   }
 
+  /* ===== Destaque: página em ecrã inteiro ===== */
+  var zoom = document.createElement('div');
+  zoom.id = 'zoom';
+  zoom.innerHTML = '<div class="zt"><span id="zc"></span><span class="zs" id="zs"></span></div><div class="zp" id="zp"></div><div class="zb"><i id="zbar"></i></div>';
+  document.getElementById('stage').appendChild(zoom);
+  zoom.onclick = function(){ fecharZoom(); };
+  var zTimer = null, zIdx = -1, ciclo = null;
+
+  function abrirZoom(n, segundos){
+    var pg = paginas[n]; if (!pg) return;
+    var el = document.getElementById('p'+pg.i);
+    if (!el || el.className.indexOf('load') > -1) return;   /* não carregou / erro */
+    document.getElementById('zc').textContent = pg.col;
+    document.getElementById('zs').textContent = pg.sub ? pg.sub : ('Página '+pg.linha);
+    var zp = document.getElementById('zp');
+    zp.style.backgroundImage = 'none';
+    var src = urlDrive(pg.id, 1056);
+    var im = new Image();
+    im.onload = function(){ zp.style.backgroundImage = 'url("'+src+'")'; };
+    im.src = src;
+    zoom.className = 'on';
+    var bar = document.getElementById('zbar');
+    bar.style.webkitTransition = bar.style.transition = 'none'; bar.style.width = '0';
+    setTimeout(function(){
+      var tr = 'width '+segundos+'s linear';
+      bar.style.webkitTransition = tr; bar.style.transition = tr; bar.style.width = '100%';
+    }, 50);
+    clearTimeout(zTimer);
+    zTimer = setTimeout(fecharZoom, segundos*1000);
+  }
+  function fecharZoom(){ clearTimeout(zTimer); zoom.className = ''; }
+
+  /* Clique (Magic Remote / rato) numa página abre-a em destaque durante 30 s */
+  document.getElementById('grid').onclick = function(e){
+    var el = e.target;
+    while (el && el.id !== 'grid' && !(el.id && el.id.charAt(0) === 's' && el.className.indexOf('page') > -1)) el = el.parentNode;
+    if (!el || el.id === 'grid') return;
+    var i = parseInt(el.id.substr(1), 10);
+    for (var n=0; n<paginas.length; n++) if (paginas[n].i === i) { zIdx = n; abrirZoom(n, 30); }
+  };
+
+  /* Ciclo automático: grelha -> página 1 em destaque -> grelha -> página 2 ... */
+  function proximo(){
+    if (!paginas.length) return;
+    zIdx = (zIdx + 1) % paginas.length;
+    abrirZoom(zIdx, DESTAQUE_S);
+  }
+  if (DESTAQUE_S > 0) setInterval(proximo, (GRELHA_S + DESTAQUE_S)*1000);
+
   window.slotErro = function(i){
     var el = document.getElementById('s'+i);
-    if (el) { el.className = 'slot err'; el.innerHTML = '<div><b>Slot '+(i+1)+'</b>Sem acesso ao ficheiro.<br>Verifique a partilha "Qualquer pessoa com o link".</div>'; }
+    if (el) { el.className = 'slot r'+(i%2+1)+' err'; el.innerHTML = '<div><b>'+el.getAttribute('data-nome')+'</b>Sem acesso ao ficheiro.<br>Verifique a partilha "Qualquer pessoa com o link".</div>'; }
   };
 
   var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
@@ -170,6 +247,7 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
   function fit(){
     var w = window.innerWidth, h = window.innerHeight, k = Math.min(w/1920, h/1080);
     var st = document.getElementById('stage');
+    ESCALA = k;
     var tf = 'translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')';
     st.style.webkitTransform = tf; st.style.transform = tf;
   }
