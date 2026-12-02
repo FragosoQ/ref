@@ -57,6 +57,11 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
    78 px = 39 módulos x 2 px -> pixéis exatos, legível pelo telemóvel ao perto */
 .qr{position:absolute;right:4px;bottom:4px;width:39px;height:39px;border-radius:10px;overflow:hidden;background:#fff;line-height:0}
 .qr svg{width:39px;height:39px;display:block}
+/* Slot só com QR code (ex.: formulário) */
+.slot.qrs{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.slot.qrs.t{padding-top:44px}
+.qrbox{background:#fff;border-radius:18px;overflow:hidden;line-height:0}
+.qrtxt{margin-top:12px;font-size:18px;color:#9fb0bf;text-align:center;padding:0 12px}
 #zoom .zq{position:absolute;left:40px;bottom:80px;width:300px}
 #zoom .zq .qb{width:273px;height:273px;border-radius:22px;overflow:hidden;background:#fff;line-height:0}
 #zoom .zq svg{width:273px;height:273px;display:block}
@@ -2392,6 +2397,8 @@ var qrcode = function() {
      Cada linha (slot) pode ser:
        { drive: "link do Google Drive" }                  -> página
        { drive: "link do Google Drive", titulo: "Texto" } -> página com subtítulo
+       { qr: "qualquer link", titulo: "Texto", texto: "Texto por baixo" }
+                                                          -> só um QR code grande (ex.: formulário)
        null                                               -> slot vazio
 
      Regras para os links do Drive:
@@ -2418,10 +2425,10 @@ var qrcode = function() {
         { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" }
       ] },
 
-    { titulo: "Outros",                                     /* coluna 4 */
+    { titulo: "Outros",                                                 /* coluna 4 */
       linhas: [
         { drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing", titulo: "Consulta em curso" },
-        null
+        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Aponte a câmara do telemóvel" }
       ] }
   ];
   var SEPARAR_ANTES_COLUNA = 2;  /* linha vertical antes desta coluna (0 = sem linha) */
@@ -2454,6 +2461,12 @@ var qrcode = function() {
         var s = (col.linhas||[])[r], i = c*2 + r, cls = 'slot r'+(r+1);
         var nome = 'Coluna '+(c+1)+' · linha '+(r+1);
         if (!s) { html += '<div class="'+cls+' empty"></div>'; continue; }
+        if (s.qr) {   /* slot só com QR code */
+          var capQ = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
+          var maxQ = 424 - (s.titulo ? 44 : 0) - (s.texto ? 64 : 24);
+          html += '<div class="'+cls+' qrs'+(s.titulo?' t':'')+'">'+capQ+'<div class="qrbox">'+qrSvg(s.qr, maxQ)+'</div>'+(s.texto?'<div class="qrtxt">'+esc(s.texto)+'</div>':'')+'</div>';
+          continue;
+        }
         var id = driveId(s.drive);
         if (!id) { html += '<div class="'+cls+' err"><div><b>'+nome+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
         var cap = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
@@ -2476,13 +2489,16 @@ var qrcode = function() {
 
   /* QR code gerado localmente (sem serviços externos), em SVG nítido */
   var qrCache = {};
-  function qrSvg(texto){
-    if (qrCache[texto]) return qrCache[texto];
+  function qrSvg(texto, px){
+    var chave = texto+'|'+(px||0);
+    if (qrCache[chave]) return qrCache[chave];
     var q = qrcode(0, 'L'); q.addData(texto); q.make();
     var n = q.getModuleCount(), m = 3, d = '';
     for (var r=0; r<n; r++) for (var c=0; c<n; c++) if (q.isDark(r,c)) d += 'M'+(c+m)+' '+(r+m)+'h1v1h-1z';
     var s = n + 2*m;
-    return qrCache[texto] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+    /* px = tamanho máximo; arredonda para pixéis inteiros por módulo (nitidez) */
+    var tam = px ? ' width="'+(Math.max(2, Math.floor(px/s))*s)+'" height="'+(Math.max(2, Math.floor(px/s))*s)+'"' : '';
+    return qrCache[chave] = '<svg xmlns="http://www.w3.org/2000/svg"'+tam+' viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
   }
 
   /* Pede ao Drive a imagem JÁ no tamanho real em pixéis do ecrã.
