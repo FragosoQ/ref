@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segurança e Emergência</title>
+<style>
+/* VOICE: sinalética de segurança, direta e com algum humor, lida a 3-5 m
+   IDEA: o cartaz "Guia completo de segurança e emergência" refeito para ecrã
+   PICTURE: 4 fichas com passos numerados e um ícone grande em cada
+   COLOUR and TYPE: amarelo/preto de segurança, vermelho nos números; fontes de sistema
+   LAYOUT: palco fixo 1920x1080 escalado ao ecrã; 4 colunas em flexbox (ES5: webOS 3.5) */
+html,body{margin:0;padding:0;width:100%;height:100%;background:#1a1a1a;overflow:hidden}
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:#1a1a1a}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;-webkit-transform-origin:0 0;transform-origin:0 0;background:#ffcc00}
+
+.hdr{position:absolute;left:0;right:0;top:0;height:150px;padding:20px 48px 0}
+.hdr h1{margin:0;font-size:64px;line-height:1;font-weight:900;letter-spacing:-1px}
+.hdr p{margin:12px 0 0;font-size:30px;font-weight:700}
+.hdr p span{font-weight:400}
+
+.zebra{position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,#111 0,#111 26px,#ffcc00 26px,#ffcc00 52px)}
+.z1{top:150px}.z2{bottom:96px}
+
+.cols{position:absolute;left:40px;right:40px;top:196px;bottom:142px;display:-webkit-flex;display:flex}
+.card{-webkit-flex:1;flex:1;margin-left:24px;position:relative;background:#fbf6e6;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card:first-child{margin-left:0}
+.ch{background:#111;color:#ffcc00;height:120px;padding:16px 22px 0 22px;position:relative}
+.ch .k{font-size:17px;font-weight:700;color:#fff;opacity:.8}
+.ch h2{margin:6px 0 0;font-size:31px;line-height:1.08;font-weight:900;padding-right:84px}
+.ch svg{position:absolute;right:16px;top:20px;width:72px;height:72px}
+.st{list-style:none;margin:0;padding:20px 18px 0}
+.st li{position:relative;padding:0 0 0 66px;min-height:52px;margin-bottom:20px}
+.st li b{display:block;font-size:29px;line-height:1.12;font-weight:800}
+.st li span{display:block;margin-top:4px;font-size:22px;line-height:1.25;color:#4a4a4a}
+.st li i{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:23px;background:#d7261e;color:#fff;font-style:normal;font-size:26px;font-weight:900;line-height:46px;text-align:center}
+
+.foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:#111;color:#fff;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 48px}
+.foot .msg{-webkit-flex:1;flex:1;font-size:30px;font-weight:800}
+.foot .msg em{font-style:normal;color:#ffcc00}
+.foot .sim{font-size:26px;font-weight:700;color:#ffcc00;padding-left:30px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="hdr">
+    <h1>GUIA DE SEGURANÇA E EMERGÊNCIA</h1>
+    <p>Cultura de segurança na fábrica <span>· o que fazer no simulacro e no dia a dia</span></p>
+  </div>
+  <div class="zebra z1"></div>
+
+  <div class="cols">
+
+    <div class="card">
+      <div class="ch"><div class="k">Simulacro de emergência</div><h2>Preparado para o caos?</h2>
+        <svg viewBox="0 0 72 72"><path d="M36 8c-11 0-19 9-19 20v14l-6 9h50l-6-9V28C55 17 47 8 36 8z" fill="#ffcc00"/><circle cx="36" cy="58" r="7" fill="#ffcc00"/><path d="M8 26c1-7 4-12 9-16M64 26c-1-7-4-12-9-16" stroke="#ffcc00" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+      <ul class="st">
+        <li><i>1</i><b>Ouve o alarme</b><span>Pára o que estás a fazer.</span></li>
+        <li><i>2</i><b>Segue a sinalização</b><span>Sem correr e sem gritar.</span></li>
+        <li><i>3</i><b>Mantém a calma</b><span>O pânico atrasa todos.</span></li>
+        <li><i>4</i><b>Ajuda os outros</b><span>Visitantes e colegas com dificuldades.</span></li>
+        <li><i>5</i><b>Vai para o ponto de encontro</b><span>E fica lá até indicação.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="k">Segurança no dia a dia</div><h2>Não é só para a fotografia</h2>
+        <svg viewBox="0 0 72 72"><path d="M10 46c0-16 11-28 26-28s26 12 26 28z" fill="#ffcc00"/><rect x="6" y="46" width="60" height="9" rx="4" fill="#ffcc00"/><rect x="32" y="12" width="8" height="18" rx="3" fill="#111"/></svg></div>
+      <ul class="st">
+        <li><i>1</i><b>Caminhos livres</b><span>Corredores e saídas sem obstáculos.</span></li>
+        <li><i>2</i><b>Usa sempre o EPI</b><span>Capacete, óculos, luvas, calçado.</span></li>
+        <li><i>3</i><b>Conhece os perigos</b><span>Máquinas, empilhadores e químicos do teu posto.</span></li>
+        <li><i>4</i><b>Bloqueio LOTO</b><span>Bloqueia e sinaliza antes de qualquer manutenção.</span></li>
+        <li><i>5</i><b>Reporta quase-acidentes</b><span>O que quase correu mal não é segredo.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="k">Derrame químico</div><h2>O material certo salva o teu dia</h2>
+        <svg viewBox="0 0 72 72"><path d="M36 6C28 20 16 32 16 46a20 20 0 0 0 40 0C56 32 44 20 36 6z" fill="#ffcc00"/><path d="M27 46a9 9 0 0 0 9 9" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+      <ul class="st">
+        <li><i>1</i><b>Avalia e sinaliza</b><span>É perigoso? Isola a área.</span></li>
+        <li><i>2</i><b>Usa o EPI adequado</b><span>Protege a pele e os olhos. Não sejas herói.</span></li>
+        <li><i>3</i><b>Usa o absorvente certo</b><span>Cada produto tem o seu. Consulta a FDS.</span></li>
+        <li><i>4</i><b>Descarta e comunica</b><span>Resíduos no contentor próprio. Informa a chefia.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="k">Protocolo de evacuação</div><h2>Sair com calma (e sem tropeçar)</h2>
+        <svg viewBox="0 0 72 72"><rect x="38" y="8" width="26" height="56" rx="3" fill="none" stroke="#ffcc00" stroke-width="5"/><circle cx="22" cy="16" r="6" fill="#ffcc00"/><path d="M20 24l-8 14h10l-4 22M22 24l10 10 8-2M16 44l-8 14" stroke="#ffcc00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <ul class="st">
+        <li><i>1</i><b>Alerta e escuta</b><span>Ouve o alarme e as instruções.</span></li>
+        <li><i>2</i><b>Interrupção segura</b><span>Desliga o equipamento. Não percas tempo com objetos.</span></li>
+        <li><i>3</i><b>Movimento ordenado</b><span>Segue as placas de saída. Não corras, não grites.</span></li>
+        <li><i>4</i><b>Assistência e verificação</b><span>Ajuda os colegas e confirma que estão todos presentes.</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="zebra z2"></div>
+  <div class="foot">
+    <div class="msg">A tua segurança não é um passatempo. <em>É uma obrigação.</em></div>
+    <div class="sim" id="sim"></div>
+  </div>
+
+</div>
+<script>
+(function(){
+  /* Data do próximo simulacro (deixe vazio para não mostrar). Ex.: "Próximo simulacro: 15/12, 10h00" */
+  var SIMULACRO = "";
+  document.getElementById('sim').textContent = SIMULACRO;
+
+  function fit(){
+    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w/1920, h/1080);
+    var st = document.getElementById('stage');
+    var tf = 'translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')';
+    st.style.webkitTransform = tf; st.style.transform = tf;
+  }
+  window.onresize = fit; fit();
+})();
+</script>
+</body>
+</html>

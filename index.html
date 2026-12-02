@@ -2450,7 +2450,7 @@ var qrcode = function() {
     { titulo: "Outros",                                                 /* coluna 3 */
       linhas: [
         { drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing", titulo: "Consulta em curso" },
-        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Aponte a câmara do telemóvel" }
+        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Formulário" }
       ] }
   ];
 
@@ -2462,7 +2462,7 @@ var qrcode = function() {
   var MOSTRAR_QR = true;         /* QR code em cada página, para abrir no telemóvel */
   var DESTAQUE_S = 15;           /* cada página aparece em ecrã inteiro durante X s (0 = desligado) */
   var GRELHA_S   = 20;           /* tempo da grelha entre destaques (s) */
-  var PAGINA_EXTRA   = 'reciclagem.html'; /* página mostrada periodicamente ('' = desligado) */
+  var PAGINAS_EXTRA  = ['reciclagem.html', 'seguranca.html']; /* páginas mostradas à vez ([] = desligado) */
   var EXTRA_CADA_MIN = 15;       /* de quantos em quantos minutos aparece */
   var EXTRA_S        = 60;       /* quantos segundos fica no ecrã */
   var QUALIDADE = 2;             /* 2 = dobro da resolução; experimente 3 */
@@ -2784,16 +2784,17 @@ var qrcode = function() {
   }
 
   /* Página extra: abre por cima de tudo e fecha sozinha */
+  var extraIdx = 0;   /* reciclagem aos 15 min, segurança aos 30, reciclagem aos 45, ... */
   function mostrarExtra(){
     if (document.getElementById('extra')) return;
     fecharZoom();
     var f = document.createElement('iframe');
-    f.id = 'extra'; f.src = PAGINA_EXTRA;
+    f.id = 'extra'; f.src = PAGINAS_EXTRA[extraIdx % PAGINAS_EXTRA.length]; extraIdx++;
     document.body.appendChild(f);
     pausarCar();   /* também pára durante a página extra */
     setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); retomarCar(); }, EXTRA_S*1000);
   }
-  if (PAGINA_EXTRA && EXTRA_CADA_MIN > 0) setInterval(mostrarExtra, EXTRA_CADA_MIN*60000);
+  if (PAGINAS_EXTRA.length && EXTRA_CADA_MIN > 0) setInterval(mostrarExtra, EXTRA_CADA_MIN*60000);
 
   /* Diagnóstico de resolução */
   var dbox = null;
