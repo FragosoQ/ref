@@ -23,18 +23,19 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 .clk span{display:block;font-size:18px;color:#9fb0bf;margin-top:6px}
 .logo{height:64px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 .logo img{height:64px;width:auto;display:block}
-.logo .wm{display:none;font-size:34px;font-weight:800;letter-spacing:2px;color:#fff;padding:8px 16px;border:3px solid #1e9be0}
+.logo .wm{display:none;font-size:34px;font-weight:800;letter-spacing:2px;color:#ffffff;padding:8px 16px;border:3px solid #1e9be0}
 .grid{position:absolute;left:24px;right:24px;top:112px;bottom:24px}
 .row{display:-webkit-flex;display:flex;height:468px}
 .row+.row{margin-top:16px}
 .slot{-webkit-flex:1;flex:1;margin-left:16px;position:relative;background:#1a2027;border-radius:6px;overflow:hidden}
 .slot:first-child{margin-left:0}
-.slot.page{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:10px}
-.slot.page img{max-width:100%;max-height:100%;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-.slot.page.t{display:block;padding:0}
+.slot.page{display:block;padding:0}
 .cap{position:absolute;left:0;right:0;top:0;height:54px;padding:0 16px;background:#1e9be0;color:#fff;font-size:22px;font-weight:700;line-height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pic{position:absolute;left:0;right:0;top:54px;bottom:0;padding:10px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
-.pic img{max-width:100%;max-height:100%;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+/* A página ajusta-se sempre ao slot (contain): nunca corta nem deforma, em qualquer ecrã */
+.pic{position:absolute;left:10px;right:10px;top:10px;bottom:10px;background-repeat:no-repeat;background-position:center center;-webkit-background-size:contain;background-size:contain}
+.slot.page.t .pic{top:64px}
+.pic.load{background-image:none}
+.pic.load:after{content:"A carregar…";position:absolute;left:0;right:0;top:50%;margin-top:-12px;text-align:center;font-size:20px;color:#5d6b78}
 .vsep{-webkit-flex:none;flex:none;width:3px;margin:0 22px 0 22px;background:#3a4652;border-radius:2px}
 .row+.row .vsep{margin-top:-16px}
 .vsep+.slot{margin-left:0}
@@ -117,7 +118,7 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
   }
 
   function render(){
-    var html = '', stamp = Math.floor(new Date().getTime()/60000);
+    var html = '', fila = [], stamp = Math.floor(new Date().getTime()/60000);
     for (var r=0; r<ROWS; r++){
       html += '<div class="row">';
       for (var c=0; c<COLS; c++){
@@ -131,13 +132,25 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
         var id = driveId(s.drive);
         if (!id) { html += '<div class="slot err"><div><b>Slot '+(i+1)+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
         var src = 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+LARGURA_IMG+'&t='+stamp;
-        var img = '<img src="'+src+'" alt="" onerror="slotErro('+i+')">';
-        if (s.titulo) html += '<div class="slot page t" id="s'+i+'"><div class="cap">'+esc(s.titulo)+'</div><div class="pic">'+img+'</div></div>';
-        else html += '<div class="slot page" id="s'+i+'">'+img+'</div>';
+        var cap = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
+        html += '<div class="slot page'+(s.titulo?' t':'')+'" id="s'+i+'">'+cap+'<div class="pic load" id="p'+i+'"></div></div>';
+        fila.push([i, src]);
       }
       html += '</div>';
     }
     document.getElementById('grid').innerHTML = html;
+    for (var k=0; k<fila.length; k++) carregar(fila[k][0], fila[k][1]);
+  }
+
+  /* Carrega a imagem do Drive e só depois a coloca como fundo ajustado ao slot */
+  function carregar(i, src){
+    var im = new Image();
+    im.onload = function(){
+      var p = document.getElementById('p'+i);
+      if (p) { p.style.backgroundImage = 'url("'+src+'")'; p.className = 'pic'; }
+    };
+    im.onerror = function(){ slotErro(i); };
+    im.src = src;
   }
 
   window.slotErro = function(i){
