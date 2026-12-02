@@ -2440,7 +2440,7 @@ var qrcode = function() {
   var PAGINA_EXTRA   = 'reciclagem.html'; /* página mostrada periodicamente ('' = desligado) */
   var EXTRA_CADA_MIN = 15;       /* de quantos em quantos minutos aparece */
   var EXTRA_S        = 60;       /* quantos segundos fica no ecrã */
-  var QUALIDADE = 2;             /* 1 = tamanho exato; 2 = dobro da resolução (mais nítido) */
+  var QUALIDADE = 1;             /* 1 = tamanho exato (sem redimensionar na TV); 2 = dobro */
   var DIAGNOSTICO = false;       /* true = mostra resolução do browser e das imagens recebidas */
   var RECARREGAR_MIN = 30;       /* atualiza as imagens a cada X minutos */
   /* ================== FIM DA CONFIGURAÇÃO ================== */
@@ -2512,11 +2512,12 @@ var qrcode = function() {
      O redimensionamento feito pelo Google é muito mais nítido do que o
      do browser da TV (que perde o texto pequeno ao reduzir imagens grandes). */
   function urlDrive(id, larguraCss, alturaCss){
-    /* largura necessária: a do slot ou a de uma A4 vertical à altura do slot (a maior),
-       x escala do ecrã x densidade x QUALIDADE; o Drive só respeita "sz=w" */
-    var w = Math.max(larguraCss, alturaCss * 0.71);
+    /* largura com que a página (A4 vertical) fica realmente desenhada no slot,
+       x escala do ecrã x densidade x QUALIDADE. Com QUALIDADE = 1 a imagem chega
+       do Google já no tamanho exato e o browser da TV não a redimensiona. */
+    var w = Math.min(larguraCss, alturaCss * 0.7071);
     var px = w * ESCALA * (window.devicePixelRatio || 1) * QUALIDADE;
-    px = Math.min(3000, Math.max(800, Math.ceil(px/100)*100));
+    px = Math.min(3000, Math.max(200, Math.round(px)));
     return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+px+'&t='+STAMP;
   }
 
