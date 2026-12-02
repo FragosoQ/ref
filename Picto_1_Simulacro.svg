@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1720" viewBox="0 0 900 860">
+<rect width="900" height="860" fill="#ffcc00"/>
+<rect width="900" height="128" fill="#111111"/>
+<text x="34" y="46" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#ffffff" opacity=".85">SIMULACRO DE EMERGÊNCIA</text>
+<text x="34" y="100" font-family="Arial,Helvetica,sans-serif" font-size="46" font-weight="900" fill="#ffcc00">Preparado para o caos?</text>
+<defs><pattern id="z" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="44" fill="#111111"/></pattern></defs>
+<rect x="0" y="816" width="900" height="44" fill="url(#z)"/>
+<rect x="26.0" y="150.0" width="411.0" height="178.66666666666666" rx="14" fill="#fbf6e6"/>
+<g transform="translate(48.0 170.0) scale(1.3866666666666665)"><rect x="1" y="1" width="98" height="98" rx="8" fill="#d7261e"/><g transform="translate(10 10) scale(0.8)"><path d="M50 18c-14 0-23 11-23 25v16l-8 11h62l-8-11V43c0-14-9-25-23-25z" fill="#fff"/><circle cx="50" cy="78" r="7" fill="#fff"/><path d="M14 40 L18 26 L26 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 40 L82 26 L74 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<circle cx="180.66666666666666" cy="174.0" r="22" fill="#d7261e" stroke="#fbf6e6" stroke-width="4"/>
+<text x="180.66666666666666" y="183.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" fill="#fff">1</text>
+<text x="210.66666666666666" y="199.33333333333331" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">Ouve</text>
+<text x="210.66666666666666" y="237.33333333333331" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">o alarme</text>
+<text x="210.66666666666666" y="281.3333333333333" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">Pára o que estás</text>
+<text x="210.66666666666666" y="309.3333333333333" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">a fazer.</text>
+<rect x="463.0" y="150.0" width="411.0" height="178.66666666666666" rx="14" fill="#fbf6e6"/>
+<g transform="translate(485.0 170.0) scale(1.3866666666666665)"><rect x="1" y="1" width="98" height="98" rx="8" fill="#11924a"/><g transform="translate(10 10) scale(0.8)"><circle cx="58" cy="16" r="8" fill="#fff"/><path d="M55 28 L46 52" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 32 L66 42 L74 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 32 L38 36 L30 46" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 52 L60 64 L58 84" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 52 L36 68 L20 72" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 66h14v-8l12 14-12 14v-8H70z" fill="#fff"/></g></g>
+<circle cx="617.6666666666666" cy="174.0" r="22" fill="#d7261e" stroke="#fbf6e6" stroke-width="4"/>
+<text x="617.6666666666666" y="183.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" fill="#fff">2</text>
+<text x="647.6666666666666" y="199.33333333333331" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">Segue a</text>
+<text x="647.6666666666666" y="237.33333333333331" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">sinalização</text>
+<text x="647.6666666666666" y="281.3333333333333" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">Sem correr,</text>
+<text x="647.6666666666666" y="309.3333333333333" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">sem gritar.</text>
+<rect x="26.0" y="354.66666666666663" width="411.0" height="178.66666666666666" rx="14" fill="#fbf6e6"/>
+<g transform="translate(48.0 374.66666666666663) scale(1.3866666666666665)"><circle cx="50" cy="50" r="49" fill="#1565c0"/><g transform="translate(15 15) scale(0.7)"><circle cx="50" cy="15" r="8" fill="#fff"/><path d="M50 27 L50 56" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 32 L38 48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 32 L62 48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 56 L40 84" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 56 L60 84" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<circle cx="180.66666666666666" cy="378.66666666666663" r="22" fill="#d7261e" stroke="#fbf6e6" stroke-width="4"/>
+<text x="180.66666666666666" y="387.66666666666663" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" fill="#fff">3</text>
+<text x="210.66666666666666" y="403.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">Mantém</text>
+<text x="210.66666666666666" y="441.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">a calma</text>
+<text x="210.66666666666666" y="485.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">O pânico atrasa</text>
+<text x="210.66666666666666" y="514.0" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">todos.</text>
+<rect x="463.0" y="354.66666666666663" width="411.0" height="178.66666666666666" rx="14" fill="#fbf6e6"/>
+<g transform="translate(485.0 374.66666666666663) scale(1.3866666666666665)"><rect x="1" y="1" width="98" height="98" rx="8" fill="#11924a"/><g transform="translate(10 10) scale(0.8)"><circle cx="34" cy="16" r="8" fill="#fff"/><circle cx="66" cy="20" r="8" fill="#fff"/><path d="M34 28 L34 58" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 58 L26 86" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 58 L42 86" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 34 L56 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 36 L22 52" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 32 L64 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 60 L58 86" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 60 L74 84" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 38 L78 52" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<circle cx="617.6666666666666" cy="378.66666666666663" r="22" fill="#d7261e" stroke="#fbf6e6" stroke-width="4"/>
+<text x="617.6666666666666" y="387.66666666666663" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" fill="#fff">4</text>
+<text x="647.6666666666666" y="403.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">Ajuda</text>
+<text x="647.6666666666666" y="441.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">os outros</text>
+<text x="647.6666666666666" y="485.99999999999994" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">Colegas e</text>
+<text x="647.6666666666666" y="514.0" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">visitantes.</text>
+<rect x="26.0" y="559.3333333333333" width="411.0" height="178.66666666666666" rx="14" fill="#fbf6e6"/>
+<g transform="translate(48.0 579.3333333333333) scale(1.3866666666666665)"><rect x="1" y="1" width="98" height="98" rx="8" fill="#11924a"/><g transform="translate(10 10) scale(0.8)"><g transform="translate(50 8) rotate(180)"><path d="M0 0l-9-12h5v-8h8v8h5z" fill="#fff" transform="translate(0 0)"/></g><g transform="translate(92 50) rotate(270)"><path d="M0 0l-9-12h5v-8h8v8h5z" fill="#fff" transform="translate(0 0)"/></g><g transform="translate(50 92) rotate(0)"><path d="M0 0l-9-12h5v-8h8v8h5z" fill="#fff" transform="translate(0 0)"/></g><g transform="translate(8 50) rotate(90)"><path d="M0 0l-9-12h5v-8h8v8h5z" fill="#fff" transform="translate(0 0)"/></g><circle cx="38" cy="44" r="6" fill="#fff"/><circle cx="50" cy="40" r="6" fill="#fff"/><circle cx="62" cy="44" r="6" fill="#fff"/><path d="M30 66c0-8 4-14 8-14s8 6 8 14zM42 64c0-10 4-16 8-16s8 6 8 16zM54 66c0-8 4-14 8-14s8 6 8 14z" fill="#fff"/></g></g>
+<circle cx="180.66666666666666" cy="583.3333333333333" r="22" fill="#d7261e" stroke="#fbf6e6" stroke-width="4"/>
+<text x="180.66666666666666" y="592.3333333333333" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" fill="#fff">5</text>
+<text x="210.66666666666666" y="608.6666666666666" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">Ponto de</text>
+<text x="210.66666666666666" y="646.6666666666666" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" fill="#111111">encontro</text>
+<text x="210.66666666666666" y="690.6666666666666" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">Fica até nova</text>
+<text x="210.66666666666666" y="718.6666666666666" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#444">indicação.</text>
+<rect x="463.0" y="559.3333333333333" width="411.0" height="178.66666666666666" rx="14" fill="#111111"/>
+<text x="668.5" y="616.6666666666666" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" fill="#ffcc00">OUVE.</text>
+<text x="668.5" y="662.6666666666666" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" fill="#ffffff">SAI.</text>
+<text x="668.5" y="708.6666666666666" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" fill="#ffcc00">REÚNE.</text>
+</svg>

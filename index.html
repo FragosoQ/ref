@@ -2415,6 +2415,7 @@ var qrcode = function() {
 
      Coluna em CARROSSEL (ocupa a largura de 2 colunas e a altura toda):
        { carrossel: [ { drive: "link do Drive", grupo: "Título mostrado no topo" }, ... ] }
+       (no carrossel também pode usar { img: "docs/x.svg", grupo: "...", qr: false } )
        { drive: "link do Google Drive" }                  -> miniatura do Drive (baixa qualidade)
      Em img pode juntar:
          titulo: "Texto"   -> subtítulo do slot
@@ -2444,13 +2445,17 @@ var qrcode = function() {
         { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing", grupo: "Riscos e Segurança no Trabalho na Era Digital" },
         { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing", grupo: "Riscos e Segurança no Trabalho na Era Digital" },
         { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing", grupo: "Lesões Musculoesqueléticas" },
-        { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing", grupo: "Lesões Musculoesqueléticas" }
+        { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing", grupo: "Lesões Musculoesqueléticas" },
+        { img: "docs/Picto_1_Simulacro.svg",  grupo: "Segurança e Emergência", qr: false },
+        { img: "docs/Picto_2_Dia_a_dia.svg",  grupo: "Segurança e Emergência", qr: false },
+        { img: "docs/Picto_3_Derrame.svg",    grupo: "Segurança e Emergência", qr: false },
+        { img: "docs/Picto_4_Evacuacao.svg",  grupo: "Segurança e Emergência", qr: false }
       ] },
 
     { titulo: "Outros",                                                 /* coluna 3 */
       linhas: [
         { drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing", titulo: "Consulta em curso" },
-        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Formulário" }
+        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Aponte a câmara do telemóvel" }
       ] }
   ];
 
@@ -2531,7 +2536,7 @@ var qrcode = function() {
         html += '<div class="col big"><div class="chead"><span id="carT"></span><span class="cdots" id="carD"></span><span class="cnt" id="carN"></span></div><div class="slot full">';
         for (var k2=0; k2<it.length; k2++){
           var ci = 100 + k2, cdid = driveId(it[k2].drive);
-          var cqr = MOSTRAR_QR ? '<div class="qr">'+qrSvg(cdid ? linkDrive(cdid) : urlAbsoluto(it[k2].img || ''))+'</div>' : '';
+          var cqr = (MOSTRAR_QR && it[k2].qr !== false) ? '<div class="qr">'+qrSvg(cdid ? linkDrive(cdid) : urlAbsoluto(it[k2].img || ''))+'</div>' : '';
           html += '<div class="car" id="car'+k2+'"><div class="pic load" id="p'+ci+'"></div>'+cqr+'</div>';
           dots += '<i id="cd'+k2+'"></i>';
           var cpg = {i:ci, tipo:'img', src:(it[k2].img || (cdid ? thumbDrive(cdid) : '')), id:cdid, col:it[k2].grupo||'', sub:'Página '+(k2+1)+' de '+it.length, linha:1};
