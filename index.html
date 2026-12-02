@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informação aos Trabalhadores</title>
+<style>
+/* VOICE: informativo, calmo, legível à distância num chão de fábrica
+   IDEA: quadro de afixação — folhas A4 presas lado a lado
+   PICTURE: as próprias páginas dos documentos, brancas sobre fundo escuro
+   COLOUR and TYPE: grafite escuro, papel branco, um azul de destaque; fontes de sistema (TV sem internet garantida)
+   LAYOUT: palco fixo 1920x1080 escalado ao ecrã; grelha 4x2 em flexbox (webOS 3.5 = Chromium 38, sem CSS Grid nem ES6) */
+html,body{margin:0;padding:0;width:100%;height:100%;background:#0f1317;overflow:hidden}
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;-webkit-transform-origin:0 0;transform-origin:0 0;background:#0f1317}
+.hdr{position:absolute;left:24px;right:24px;top:0;height:96px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;border-bottom:2px solid #232a31}
+.ttl{-webkit-flex:1;flex:1}
+.ttl h1{margin:0;font-size:38px;line-height:1.05;font-weight:700;letter-spacing:0}
+.ttl p{margin:6px 0 0;font-size:20px;color:#9fb0bf}
+.clk{text-align:right;margin-right:32px}
+.clk b{display:block;font-size:40px;line-height:1;font-weight:700}
+.clk span{display:block;font-size:18px;color:#9fb0bf;margin-top:6px}
+.logo{height:64px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.logo img{height:64px;width:auto;display:block}
+.logo .wm{display:none;font-size:34px;font-weight:800;letter-spacing:2px;color:#fff;padding:8px 16px;border:3px solid #1e9be0}
+.grid{position:absolute;left:24px;right:24px;top:112px;bottom:24px}
+.row{display:-webkit-flex;display:flex;height:468px}
+.row+.row{margin-top:16px}
+.slot{-webkit-flex:1;flex:1;margin-left:16px;position:relative;background:#1a2027;border-radius:6px;overflow:hidden}
+.slot:first-child{margin-left:0}
+.slot.page{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:10px}
+.slot.page img{max-width:100%;max-height:100%;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.pg{position:absolute;right:10px;bottom:10px;background:#1e9be0;color:#fff;font-size:17px;font-weight:700;padding:4px 10px;border-radius:4px}
+.slot.doc{padding:32px 30px;border-left:8px solid #1e9be0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.doc .n{font-size:20px;color:#1e9be0;font-weight:700}
+.doc h2{margin:14px 0 0;font-size:34px;line-height:1.12;font-weight:700}
+.doc .meta{margin-top:auto;font-size:19px;color:#9fb0bf;line-height:1.5}
+.slot.err{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;padding:24px;font-size:20px;color:#9fb0bf;line-height:1.4}
+.slot.err b{display:block;color:#fff;font-size:22px;margin-bottom:8px}
+.slot.empty{background:transparent;border:2px dashed #232a31}
+.dots{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#2c353e;margin:0 5px}
+.dots i.on{background:#1e9be0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hdr">
+    <div class="ttl">
+      <h1>Informação aos Trabalhadores 2026</h1>
+      <p>Segurança e Saúde no Trabalho</p>
+    </div>
+    <div class="clk"><b id="hh">--:--</b><span id="dd"></span></div>
+    <div class="logo">
+      <img id="logo" alt="SOMENGIL" src="https://res.cloudinary.com/dlkkjtgvy/image/upload/v1786032688/1_SOMENGIL_PNG_LOGO__p1z4co.png">
+      <span class="wm" id="wm">SOMENGIL</span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="dots" id="dots"></div>
+</div>
+<script>
+(function(){
+  /* =====================================================================
+     CONFIGURAÇÃO DOS 8 SLOTS  (ordem: linha 1 da esquerda para a direita,
+     depois linha 2). Edite APENAS este bloco.
+
+     Cada slot pode ser:
+       { drive: "link do Google Drive" }          -> mostra o ficheiro (1 página)
+       { titulo: "Texto", sub: "Texto pequeno" }  -> cartão de título
+       null                                       -> slot vazio
+
+     Regras para os links do Drive:
+       - cada ficheiro = UMA página (PDF de 1 página, JPG ou PNG);
+       - partilha: "Qualquer pessoa com o link" -> Leitor;
+       - qualquer formato de link serve (…/file/d/ID/view, ?id=ID, …).
+     ===================================================================== */
+  var SLOTS = [
+    { titulo: "Riscos e Segurança no Trabalho na Era Digital", sub: "Documento 1" },
+    { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing" },
+    { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing" },
+    { drive: "COLAR_LINK_DRIVE_AQUI" },
+
+    { titulo: "Lesões Musculoesqueléticas", sub: "Documento 2" },
+    { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing" },
+    { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" },
+    { drive: "COLAR_LINK_DRIVE_AQUI" }
+  ];
+  var COLS = 4, ROWS = 2;
+  var LARGURA_IMG = 1600;      /* resolução pedida ao Drive (px) */
+  var RECARREGAR_MIN = 30;     /* atualiza as imagens a cada X minutos */
+  /* ================== FIM DA CONFIGURAÇÃO ================== */
+
+  var lg = document.getElementById('logo');
+  function noLogo(){ lg.style.display='none'; document.getElementById('wm').style.display='block'; }
+  lg.onerror = noLogo; if (lg.complete && !lg.naturalWidth) noLogo();
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function driveId(link){
+    if (!link) return null;
+    var m = link.match(/\/d\/([\w-]{20,})/) || link.match(/[?&]id=([\w-]{20,})/);
+    return m ? m[1] : null;
+  }
+
+  function render(){
+    var html = '', stamp = Math.floor(new Date().getTime()/60000);
+    for (var r=0; r<ROWS; r++){
+      html += '<div class="row">';
+      for (var c=0; c<COLS; c++){
+        var i = r*COLS + c, s = SLOTS[i];
+        if (!s) { html += '<div class="slot empty"></div>'; continue; }
+        if (s.titulo) {
+          html += '<div class="slot doc"><div class="n">'+esc(s.sub||'')+'</div><h2>'+esc(s.titulo)+'</h2></div>';
+          continue;
+        }
+        var id = driveId(s.drive);
+        if (!id) { html += '<div class="slot err"><div><b>Slot '+(i+1)+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
+        var src = 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+LARGURA_IMG+'&t='+stamp;
+        html += '<div class="slot page" id="s'+i+'"><img src="'+src+'" alt="" onerror="slotErro('+i+')"></div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('grid').innerHTML = html;
+  }
+
+  window.slotErro = function(i){
+    var el = document.getElementById('s'+i);
+    if (el) { el.className = 'slot err'; el.innerHTML = '<div><b>Slot '+(i+1)+'</b>Sem acesso ao ficheiro.<br>Verifique a partilha "Qualquer pessoa com o link".</div>'; }
+  };
+
+  var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var t = new Date();
+    document.getElementById('hh').textContent = pad(t.getHours())+':'+pad(t.getMinutes());
+    document.getElementById('dd').textContent = DIAS[t.getDay()]+', '+t.getDate()+' de '+MESES[t.getMonth()]+' de '+t.getFullYear();
+  }
+
+  function fit(){
+    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w/1920, h/1080);
+    var st = document.getElementById('stage');
+    var tf = 'translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')';
+    st.style.webkitTransform = tf; st.style.transform = tf;
+  }
+
+  window.onresize = fit;
+  fit(); render(); tick();
+  setInterval(tick, 10000);
+  setInterval(render, RECARREGAR_MIN*60000);
+})();
+</script>
+</body>
+</html>
