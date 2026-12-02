@@ -64,6 +64,16 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 .slot.qrs.t{padding-top:44px}
 .qrbox{background:#fff;border-radius:18px;overflow:hidden;line-height:0}
 .qrtxt{margin-top:12px;font-size:18px;color:#9fb0bf;text-align:center;padding:0 12px}
+/* QR + campo de avisos no mesmo slot */
+.slot.qrs.avs{display:block;padding-top:0}
+.avs .qrarea{position:absolute;left:0;right:0;top:44px;height:236px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.avs .qrbox{border-radius:12px}
+.avs .qrtxt{margin-top:8px;font-size:17px}
+.avisos{position:absolute;left:12px;right:12px;bottom:12px;top:288px;background:#262d35;border-left:6px solid #ffb300;border-radius:8px;padding:12px 16px;overflow:hidden}
+.avisos .avh{font-size:17px;font-weight:800;color:#ffb300;margin-bottom:6px}
+.avisos .av{margin-bottom:8px}
+.avisos .av b{display:block;font-size:24px;line-height:1.15;font-weight:800;color:#fff}
+.avisos .av span{display:block;font-size:20px;line-height:1.25;color:#cfe6f5}
 #zoom .zq{position:absolute;left:40px;bottom:80px;width:300px}
 #zoom .zq .qb{width:273px;height:273px;border-radius:22px;overflow:hidden;background:#fff;line-height:0}
 #zoom .zq svg{width:273px;height:273px;display:block}
@@ -2421,6 +2431,7 @@ var qrcode = function() {
          titulo: "Texto"   -> subtítulo do slot
          drive: "link"     -> o QR code abre este link (senão abre o próprio ficheiro)
        { qr: "qualquer link", titulo: "Texto", texto: "Texto por baixo" }
+         + avisos: [ { t: "Título do aviso", d: "Data / detalhe" }, ... ]  -> QR mais pequeno + campo de avisos
                                                           -> só um QR code grande (ex.: formulário)
        null                                               -> slot vazio
 
@@ -2455,7 +2466,10 @@ var qrcode = function() {
     { titulo: "Outros",                                                 /* coluna 3 */
       linhas: [
         { drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing", titulo: "Consulta em curso" },
-        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Formulário" }
+        { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Formulário",
+          avisos: [
+            { t: "Formação de Inglês", d: "15/12/2026, das 09h às 13h" }
+          ] }
       ] }
   ];
 
@@ -2463,10 +2477,10 @@ var qrcode = function() {
 
   var SEPARAR_ANTES_COLUNA = 2;  /* linha vertical antes desta coluna (0 = sem linha) */
   var DRIVE_RES = 2000;          /* largura pedida ao Drive (px); 2000 chega para ecrã inteiro */
-  var CARROSSEL_S = 20;          /* segundos de cada página no carrossel */
+  var CARROSSEL_S = 12;          /* segundos de cada página no carrossel */
   var MOSTRAR_QR = true;         /* QR code em cada página, para abrir no telemóvel */
-  var DESTAQUE_S = 30;           /* cada página aparece em ecrã inteiro durante X s (0 = desligado) */
-  var GRELHA_S   = 60;           /* tempo da grelha entre destaques (s) */
+  var DESTAQUE_S = 15;           /* cada página aparece em ecrã inteiro durante X s (0 = desligado) */
+  var GRELHA_S   = 20;           /* tempo da grelha entre destaques (s) */
   var PAGINAS_EXTRA  = ['reciclagem.html', 'seguranca.html']; /* páginas mostradas à vez ([] = desligado) */
   var EXTRA_CADA_MIN = 15;       /* de quantos em quantos minutos aparece */
   var EXTRA_S        = 60;       /* quantos segundos fica no ecrã */
@@ -2551,6 +2565,14 @@ var qrcode = function() {
         var s = (col.linhas||[])[r], i = c*2 + r, cls = 'slot r'+(r+1);
         var nome = 'Coluna '+(c+1)+' · linha '+(r+1);
         if (!s) { html += '<div class="'+cls+' empty"></div>'; continue; }
+        if (s.qr && s.avisos && s.avisos.length) {   /* QR pequeno + campo de avisos por baixo */
+          var avH = '';
+          for (var a2=0; a2<s.avisos.length; a2++) avH += '<div class="av"><b>'+esc(s.avisos[a2].t||'')+'</b>'+(s.avisos[a2].d?'<span>'+esc(s.avisos[a2].d)+'</span>':'')+'</div>';
+          html += '<div class="'+cls+' qrs avs">'+(s.titulo?'<div class="cap">'+esc(s.titulo)+'</div>':'')
+                + '<div class="qrarea"><div class="qrbox">'+qrSvg(s.qr, s.texto ? 180 : 205)+'</div>'+(s.texto?'<div class="qrtxt">'+esc(s.texto)+'</div>':'')+'</div>'
+                + '<div class="avisos"><div class="avh">'+esc(s.avisosTitulo || 'Avisos')+'</div>'+avH+'</div></div>';
+          continue;
+        }
         if (s.qr) {   /* slot só com QR code */
           var capQ = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
           var maxQ = 424 - (s.titulo ? 44 : 0) - (s.texto ? 64 : 24);
