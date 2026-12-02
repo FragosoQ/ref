@@ -81,7 +81,7 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
       <p>Segurança e Saúde no Trabalho</p>
     </div>
     <div class="clk"><b id="hh">--:--</b><span id="dd"></span></div>
-    <a class="logo" href="reciclagem.html">
+    <a class="logo" href="index3.html">
       <img id="logo" alt="SOMENGIL" src="https://res.cloudinary.com/dlkkjtgvy/image/upload/v1780388780/somengil_logo_white_ofh0xi.png">
       <span class="wm" id="wm">SOMENGIL</span>
     </a>
@@ -2440,6 +2440,8 @@ var qrcode = function() {
   var PAGINA_EXTRA   = 'reciclagem.html'; /* página mostrada periodicamente ('' = desligado) */
   var EXTRA_CADA_MIN = 15;       /* de quantos em quantos minutos aparece */
   var EXTRA_S        = 60;       /* quantos segundos fica no ecrã */
+  var QUALIDADE = 2;             /* 1 = tamanho exato; 2 = dobro da resolução (mais nítido) */
+  var DIAGNOSTICO = false;       /* true = mostra resolução do browser e das imagens recebidas */
   var RECARREGAR_MIN = 30;       /* atualiza as imagens a cada X minutos */
   /* ================== FIM DA CONFIGURAÇÃO ================== */
 
@@ -2509,20 +2511,24 @@ var qrcode = function() {
   /* Pede ao Drive a imagem JÁ no tamanho real em pixéis do ecrã.
      O redimensionamento feito pelo Google é muito mais nítido do que o
      do browser da TV (que perde o texto pequeno ao reduzir imagens grandes). */
-  function urlDrive(id, alturaCss){
-    var px = alturaCss * ESCALA * (window.devicePixelRatio || 1);
-    px = Math.min(2400, Math.max(400, Math.ceil(px/100)*100));
-    return 'https://drive.google.com/thumbnail?id='+id+'&sz=h'+px+'&t='+STAMP;
+  function urlDrive(id, larguraCss, alturaCss){
+    /* largura necessária: a do slot ou a de uma A4 vertical à altura do slot (a maior),
+       x escala do ecrã x densidade x QUALIDADE; o Drive só respeita "sz=w" */
+    var w = Math.max(larguraCss, alturaCss * 0.71);
+    var px = w * ESCALA * (window.devicePixelRatio || 1) * QUALIDADE;
+    px = Math.min(3000, Math.max(800, Math.ceil(px/100)*100));
+    return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+px+'&t='+STAMP;
   }
 
   function carregar(i, id){
     var p = document.getElementById('p'+i);
     if (!p) return;
-    var src = urlDrive(id, p.clientHeight);
+    var src = urlDrive(id, p.clientWidth, p.clientHeight);
     var im = new Image();
     im.onload = function(){
       var q = document.getElementById('p'+i);
       if (q) { q.style.backgroundImage = 'url("'+src+'")'; q.className = 'pic'; }
+      if (DIAGNOSTICO) diag('Slot '+(i+1)+': recebida '+im.naturalWidth+'x'+im.naturalHeight+' | mostrada '+Math.round(q.clientWidth*ESCALA)+'x'+Math.round(q.clientHeight*ESCALA));
     };
     im.onerror = function(){ slotErro(i); };
     im.src = src;
@@ -2545,7 +2551,7 @@ var qrcode = function() {
     document.getElementById('zq').innerHTML = MOSTRAR_QR ? '<span>Leia este documento no telemóvel</span><div class="qb">'+qrSvg(linkDrive(pg.id))+'</div>' : '';
     var zp = document.getElementById('zp');
     zp.style.backgroundImage = 'none';
-    var src = urlDrive(pg.id, 1056);
+    var src = urlDrive(pg.id, 960, 1056);
     var im = new Image();
     im.onload = function(){ zp.style.backgroundImage = 'url("'+src+'")'; };
     im.src = src;
@@ -2610,6 +2616,18 @@ var qrcode = function() {
     setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, EXTRA_S*1000);
   }
   if (PAGINA_EXTRA && EXTRA_CADA_MIN > 0) setInterval(mostrarExtra, EXTRA_CADA_MIN*60000);
+
+  /* Diagnóstico de resolução */
+  var dbox = null;
+  function diag(txt){
+    if (!dbox){
+      dbox = document.createElement('div');
+      dbox.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.85);color:#7CFC9A;font:16px/1.4 monospace;padding:10px 14px;border-radius:6px;max-width:900px';
+      document.body.appendChild(dbox);
+      diag('Janela '+window.innerWidth+'x'+window.innerHeight+' | devicePixelRatio '+(window.devicePixelRatio||1)+' | ecrã '+screen.width+'x'+screen.height+' | escala '+ESCALA.toFixed(3));
+    }
+    dbox.innerHTML += txt.replace(/</g,'&lt;')+'<br>';
+  }
 
   window.onresize = fit;
   fit(); render(); tick();
