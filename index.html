@@ -31,6 +31,13 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 .slot:first-child{margin-left:0}
 .slot.page{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:10px}
 .slot.page img{max-width:100%;max-height:100%;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.slot.page.t{display:block;padding:0}
+.cap{position:absolute;left:0;right:0;top:0;height:54px;padding:0 16px;background:#1e9be0;color:#fff;font-size:22px;font-weight:700;line-height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic{position:absolute;left:0;right:0;top:54px;bottom:0;padding:10px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.pic img{max-width:100%;max-height:100%;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.vsep{-webkit-flex:none;flex:none;width:3px;margin:0 22px 0 22px;background:#3a4652;border-radius:2px}
+.row+.row .vsep{margin-top:-16px}
+.vsep+.slot{margin-left:0}
 .pg{position:absolute;right:10px;bottom:10px;background:#1e9be0;color:#fff;font-size:17px;font-weight:700;padding:4px 10px;border-radius:4px}
 .slot.doc{padding:32px 30px;border-left:8px solid #1e9be0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .doc .n{font-size:20px;color:#1e9be0;font-weight:700}
@@ -67,9 +74,13 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
      depois linha 2). Edite APENAS este bloco.
 
      Cada slot pode ser:
-       { drive: "link do Google Drive" }          -> mostra o ficheiro (1 página)
-       { titulo: "Texto", sub: "Texto pequeno" }  -> cartão de título
-       null                                       -> slot vazio
+       { drive: "link do Google Drive" }                  -> página sem título
+       { drive: "link do Google Drive", titulo: "Texto" } -> página com barra de título
+       { titulo: "Texto", sub: "Texto pequeno" }          -> cartão de título (sem link)
+       null                                               -> slot vazio
+
+     A coluna 4 (slots 4 e 8) é independente e fica separada por uma linha
+     vertical (ver SEPARAR_ANTES_COLUNA).
 
      Regras para os links do Drive:
        - cada ficheiro = UMA página (PDF de 1 página, JPG ou PNG);
@@ -80,14 +91,15 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
     { titulo: "Riscos e Segurança no Trabalho na Era Digital", sub: "Documento 1" },
     { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing" },
     { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing" },
-    { drive: "COLAR_LINK_DRIVE_AQUI" },
+    { drive: "https://drive.google.com/file/d/1veRuuNZGiOoqaKESuEqgj-B6iLXnYEDA/view?usp=sharing", titulo: "Classificação de Riscos" },   /* coluna independente */
 
     { titulo: "Lesões Musculoesqueléticas", sub: "Documento 2" },
     { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing" },
     { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" },
-    { drive: "COLAR_LINK_DRIVE_AQUI" }
+    { drive: "COLAR_LINK_DRIVE_AQUI", titulo: "Título do slot 8" }    /* coluna independente */
   ];
   var COLS = 4, ROWS = 2;
+  var SEPARAR_ANTES_COLUNA = 4;  /* linha vertical antes desta coluna (0 = sem linha) */
   var LARGURA_IMG = 1600;      /* resolução pedida ao Drive (px) */
   var RECARREGAR_MIN = 30;     /* atualiza as imagens a cada X minutos */
   /* ================== FIM DA CONFIGURAÇÃO ================== */
@@ -110,15 +122,18 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
       html += '<div class="row">';
       for (var c=0; c<COLS; c++){
         var i = r*COLS + c, s = SLOTS[i];
+        if (SEPARAR_ANTES_COLUNA && c === SEPARAR_ANTES_COLUNA-1) html += '<div class="vsep"></div>';
         if (!s) { html += '<div class="slot empty"></div>'; continue; }
-        if (s.titulo) {
+        if (!s.drive && s.titulo) {
           html += '<div class="slot doc"><div class="n">'+esc(s.sub||'')+'</div><h2>'+esc(s.titulo)+'</h2></div>';
           continue;
         }
         var id = driveId(s.drive);
         if (!id) { html += '<div class="slot err"><div><b>Slot '+(i+1)+'</b>Link do Drive em falta ou inválido</div></div>'; continue; }
         var src = 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+LARGURA_IMG+'&t='+stamp;
-        html += '<div class="slot page" id="s'+i+'"><img src="'+src+'" alt="" onerror="slotErro('+i+')"></div>';
+        var img = '<img src="'+src+'" alt="" onerror="slotErro('+i+')">';
+        if (s.titulo) html += '<div class="slot page t" id="s'+i+'"><div class="cap">'+esc(s.titulo)+'</div><div class="pic">'+img+'</div></div>';
+        else html += '<div class="slot page" id="s'+i+'">'+img+'</div>';
       }
       html += '</div>';
     }
