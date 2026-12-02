@@ -2483,6 +2483,31 @@ var qrcode = function() {
   }
 
   var CARROSSEL = null, carIdx = 0, carTimer = null;
+  /* Temporizador do carrossel com pausa: guarda o tempo que faltava à página atual */
+  var carIni = 0, carRest = 0, carPausa = 0;
+  function agoraMs(){ return new Date().getTime(); }
+  function agendarCar(ms){
+    clearTimeout(carTimer);
+    if (!CARROSSEL || CARROSSEL.length < 2) return;
+    carIni = agoraMs(); carRest = ms;
+    if (carPausa) return;
+    carTimer = setTimeout(function(){
+      mostrarCar((carIdx + 1) % CARROSSEL.length);
+      agendarCar(CARROSSEL_S*1000);
+    }, ms);
+  }
+  function pausarCar(){
+    carPausa++;
+    if (carPausa > 1) return;
+    clearTimeout(carTimer);
+    carRest = Math.max(0, carRest - (agoraMs() - carIni));
+  }
+  function retomarCar(){
+    if (!carPausa) return;
+    carPausa--;
+    if (carPausa) return;
+    agendarCar(Math.max(carRest, 3000));   /* retoma a mesma página com o tempo que faltava (mín. 3 s) */
+  }
   function mostrarCar(k){
     if (!CARROSSEL) return;
     carIdx = k;
@@ -2496,7 +2521,7 @@ var qrcode = function() {
   }
 
   function render(){
-    paginas = []; CARROSSEL = null; clearInterval(carTimer);
+    paginas = []; CARROSSEL = null; clearTimeout(carTimer);
     var html = '', fila = [], stamp = Math.floor(new Date().getTime()/60000);
     for (var c=0; c<COLUNAS.length; c++){
       var col = COLUNAS[c] || {};
@@ -2552,7 +2577,7 @@ var qrcode = function() {
       var dd = ''; for (var q2=0; q2<CARROSSEL.length; q2++) dd += '<i id="cd'+q2+'"></i>';
       document.getElementById('carD').innerHTML = dd;
       mostrarCar(carIdx < CARROSSEL.length ? carIdx : 0);
-      carTimer = setInterval(function(){ mostrarCar((carIdx + 1) % CARROSSEL.length); }, CARROSSEL_S*1000);
+      agendarCar(CARROSSEL_S*1000);
     }
     for (var k=0; k<fila.length; k++){
       var f = fila[k], el = document.getElementById('p'+f.i);
@@ -2697,6 +2722,7 @@ var qrcode = function() {
     } else {
       desenhar(zp, pg, function(){}, function(){});
     }
+    if (zoom.className !== 'on') pausarCar();   /* carrossel fica parado enquanto há destaque */
     zoom.className = 'on';
     var bar = document.getElementById('zbar');
     bar.style.webkitTransition = bar.style.transition = 'none'; bar.style.width = '0';
@@ -2707,7 +2733,11 @@ var qrcode = function() {
     clearTimeout(zTimer);
     zTimer = setTimeout(fecharZoom, segundos*1000);
   }
-  function fecharZoom(){ clearTimeout(zTimer); zoom.className = ''; }
+  function fecharZoom(){
+    clearTimeout(zTimer);
+    if (zoom.className === 'on') retomarCar();
+    zoom.className = '';
+  }
 
   /* Clique (Magic Remote / rato) numa página abre-a em destaque durante 30 s */
   document.getElementById('grid').onclick = function(e){
@@ -2760,7 +2790,8 @@ var qrcode = function() {
     var f = document.createElement('iframe');
     f.id = 'extra'; f.src = PAGINA_EXTRA;
     document.body.appendChild(f);
-    setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, EXTRA_S*1000);
+    pausarCar();   /* também pára durante a página extra */
+    setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); retomarCar(); }, EXTRA_S*1000);
   }
   if (PAGINA_EXTRA && EXTRA_CADA_MIN > 0) setInterval(mostrarExtra, EXTRA_CADA_MIN*60000);
 
