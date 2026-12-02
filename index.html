@@ -70,6 +70,17 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
 #zoom .zq span{display:block;margin-bottom:12px;font-size:22px;color:#9fb0bf}
 /* Página extra (ex.: reciclagem) por cima do dashboard */
 #extra{position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:100;background:#e9edf1}
+/* Coluna em carrossel (ocupa 2 colunas e as 2 linhas) */
+.col.big{-webkit-flex:2;flex:2}
+.chead .cnt{padding-left:16px;font-size:20px;color:#9fb0bf;font-weight:600;white-space:nowrap}
+.slot.full{top:84px;bottom:0}
+.car{position:absolute;left:0;right:0;top:0;bottom:0;opacity:0;-webkit-transition:opacity .8s;transition:opacity .8s}
+.car.on{opacity:1}
+.car .qr{width:78px;height:78px;right:10px;bottom:10px}
+.car .qr svg{width:78px;height:78px}
+.cdots{margin-left:auto;white-space:nowrap;line-height:0}
+.cdots i{display:inline-block;width:14px;height:14px;border-radius:7px;background:#3a4652;margin-left:10px}
+.cdots i.on{background:#1e9be0}
 .dots{position:absolute;left:0;right:0;bottom:4px;text-align:center}
 .dots i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#2c353e;margin:0 5px}
 .dots i.on{background:#1e9be0}
@@ -83,7 +94,7 @@ body{font-family:"LG Smart UI","Segoe UI",Roboto,Arial,Helvetica,sans-serif;colo
       <p>Segurança e Saúde no Trabalho</p>
     </div>
     <div class="clk"><b id="hh">--:--</b><span id="dd"></span></div>
-    <a class="logo" href="teste.html">
+    <a class="logo" href="index3.html">
       <img id="logo" alt="SOMENGIL" src="https://res.cloudinary.com/dlkkjtgvy/image/upload/v1780388780/somengil_logo_white_ofh0xi.png">
       <span class="wm" id="wm">SOMENGIL</span>
     </a>
@@ -2399,7 +2410,11 @@ var qrcode = function() {
      Edite APENAS este bloco.
 
      Cada linha (slot) pode ser:
-       { img: "docs/imagem.png" }                         -> imagem PNG/JPG da pasta docs (NÍTIDO)
+       { drive: "link do Google Drive", titulo: "Opcional" } -> ficheiro do Drive (PDF de 1 página, PNG ou JPG)
+       { img: "docs/imagem.png" }                         -> (alternativa) imagem da pasta docs
+
+     Coluna em CARROSSEL (ocupa a largura de 2 colunas e a altura toda):
+       { carrossel: [ { drive: "link do Drive", grupo: "Título mostrado no topo" }, ... ] }
        { drive: "link do Google Drive" }                  -> miniatura do Drive (baixa qualidade)
      Em img pode juntar:
          titulo: "Texto"   -> subtítulo do slot
@@ -2421,37 +2436,29 @@ var qrcode = function() {
   var COLUNAS = [
     { titulo: "Classificação e Avaliação de Riscos",                    /* coluna 1 */
       linhas: [
-        { img: "docs/Guia_Classificacao_Riscos.png", titulo: "Classificação de Riscos",
-          drive: "https://drive.google.com/file/d/1veRuuNZGiOoqaKESuEqgj-B6iLXnYEDA/view?usp=sharing" },
-        { img: "docs/Avaliacao_Controlo_Riscos.png", titulo: "Avaliação de Riscos",
-          drive: "https://drive.google.com/file/d/1yxONchfY_i5rInj9Op04Qpqu8bR8br1U/view?usp=sharing" }
+        { drive: "https://drive.google.com/file/d/1veRuuNZGiOoqaKESuEqgj-B6iLXnYEDA/view?usp=sharing", titulo: "Classificação de Riscos" },
+        { drive: "https://drive.google.com/file/d/1yxONchfY_i5rInj9Op04Qpqu8bR8br1U/view?usp=sharing", titulo: "Avaliação de Riscos" }
       ] },
 
-    { titulo: "Riscos e Segurança no Trabalho na Era Digital",          /* coluna 2 */
-      linhas: [
-        { img: "docs/Riscos_Era_Digital_2026_p1.png",
-          drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing" },
-        { img: "docs/Riscos_Era_Digital_2026_p2.png",
-          drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing" }
+    { carrossel: [                                                      /* coluna 2: carrossel grande */
+        { drive: "https://drive.google.com/file/d/1JXaJBLHbXImom3XC6mkJJKmKzGT_ni0r/view?usp=sharing", grupo: "Riscos e Segurança no Trabalho na Era Digital" },
+        { drive: "https://drive.google.com/file/d/1FJG28dapibo9BoOR78B6VyXYV7itaoQs/view?usp=sharing", grupo: "Riscos e Segurança no Trabalho na Era Digital" },
+        { drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing", grupo: "Lesões Musculoesqueléticas" },
+        { drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing", grupo: "Lesões Musculoesqueléticas" }
       ] },
 
-    { titulo: "Lesões Musculoesqueléticas",                             /* coluna 3 */
+    { titulo: "Outros",                                                 /* coluna 3 */
       linhas: [
-        { img: "docs/Lesoes_Musculoesqueleticas_2026_p1.png",
-          drive: "https://drive.google.com/file/d/1N7fE8LieRQgk5Pj0KtzWT8y3IyoMb8NT/view?usp=sharing" },
-        { img: "docs/Lesoes_Musculoesqueleticas_2026_p2.png",
-          drive: "https://drive.google.com/file/d/1hcAu5wc7uWC_Ozq-jh5s2mhs08K3cJiy/view?usp=sharing" }
-      ] },
-
-    { titulo: "Outros",                                                 /* coluna 4 */
-      linhas: [
-        { img: "docs/Consulta_Trabalhadores.png", titulo: "Consulta em curso",
-          drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing" },
+        { drive: "https://drive.google.com/file/d/1UFoXvyS6CGP5BTO8rhUPiUtwSdTWF2Px/view?usp=sharing", titulo: "Consulta em curso" },
         { qr: "https://docs.google.com/forms/d/e/1FAIpQLSe9xgbNXGVdgY_xFjA34iyJ7x6ByKo7MstB9KztYh4foahd9w/viewform", titulo: "QR Code", texto: "Aponte a câmara do telemóvel" }
       ] }
   ];
 
+
+
   var SEPARAR_ANTES_COLUNA = 2;  /* linha vertical antes desta coluna (0 = sem linha) */
+  var DRIVE_RES = 2000;          /* largura pedida ao Drive (px); 2000 chega para ecrã inteiro */
+  var CARROSSEL_S = 12;          /* segundos de cada página no carrossel */
   var MOSTRAR_QR = true;         /* QR code em cada página, para abrir no telemóvel */
   var DESTAQUE_S = 15;           /* cada página aparece em ecrã inteiro durante X s (0 = desligado) */
   var GRELHA_S   = 20;           /* tempo da grelha entre destaques (s) */
@@ -2475,12 +2482,40 @@ var qrcode = function() {
     return m ? m[1] : null;
   }
 
+  var CARROSSEL = null, carIdx = 0, carTimer = null;
+  function mostrarCar(k){
+    if (!CARROSSEL) return;
+    carIdx = k;
+    for (var n=0; n<CARROSSEL.length; n++){
+      var e = document.getElementById('car'+n), d = document.getElementById('cd'+n);
+      if (e) e.className = (n === k) ? 'car on' : 'car';
+      if (d) d.className = (n === k) ? 'on' : '';
+    }
+    document.getElementById('carT').textContent = CARROSSEL[k].grupo || '';
+    document.getElementById('carN').textContent = (k+1)+' / '+CARROSSEL.length;
+  }
+
   function render(){
-    paginas = [];
+    paginas = []; CARROSSEL = null; clearInterval(carTimer);
     var html = '', fila = [], stamp = Math.floor(new Date().getTime()/60000);
     for (var c=0; c<COLUNAS.length; c++){
       var col = COLUNAS[c] || {};
       if (SEPARAR_ANTES_COLUNA && c === SEPARAR_ANTES_COLUNA-1) html += '<div class="vsep"></div>';
+      if (col.carrossel) {   /* coluna em carrossel */
+        var it = col.carrossel, dots = '';
+        html += '<div class="col big"><div class="chead"><span id="carT"></span><span class="cdots" id="carD"></span><span class="cnt" id="carN"></span></div><div class="slot full">';
+        for (var k2=0; k2<it.length; k2++){
+          var ci = 100 + k2, cdid = driveId(it[k2].drive);
+          var cqr = MOSTRAR_QR ? '<div class="qr">'+qrSvg(cdid ? linkDrive(cdid) : urlAbsoluto(it[k2].img || ''))+'</div>' : '';
+          html += '<div class="car" id="car'+k2+'"><div class="pic load" id="p'+ci+'"></div>'+cqr+'</div>';
+          dots += '<i id="cd'+k2+'"></i>';
+          var cpg = {i:ci, tipo:'img', src:(it[k2].img || (cdid ? thumbDrive(cdid) : '')), id:cdid, col:it[k2].grupo||'', sub:'Página '+(k2+1)+' de '+it.length, linha:1};
+          fila.push(cpg); paginas.push(cpg);
+        }
+        html += '</div></div>';
+        CARROSSEL = it;
+        continue;
+      }
       html += '<div class="col"><div class="chead">'+esc(col.titulo||'')+'</div>';
       for (var r=0; r<2; r++){
         var s = (col.linhas||[])[r], i = c*2 + r, cls = 'slot r'+(r+1);
@@ -2506,18 +2541,24 @@ var qrcode = function() {
         var cap = s.titulo ? '<div class="cap">'+esc(s.titulo)+'</div>' : '';
         var qr = MOSTRAR_QR ? '<div class="qr">'+qrSvg(linkDrive(id))+'</div>' : '';
         html += '<div class="'+cls+' page'+(s.titulo?' t':'')+'" id="s'+i+'" data-nome="'+nome+'">'+cap+'<div class="pic load" id="p'+i+'"></div>'+qr+'</div>';
-        var pgD = {i:i, tipo:'drive', id:id, col:col.titulo||'', sub:s.titulo||'', linha:r+1};
+        var pgD = {i:i, tipo:'img', src:thumbDrive(id), id:id, col:col.titulo||'', sub:s.titulo||'', linha:r+1};
         fila.push(pgD); paginas.push(pgD);
       }
       html += '</div>';
     }
     document.getElementById('grid').innerHTML = html;
     STAMP = stamp; docCache = {};
+    if (CARROSSEL) {
+      var dd = ''; for (var q2=0; q2<CARROSSEL.length; q2++) dd += '<i id="cd'+q2+'"></i>';
+      document.getElementById('carD').innerHTML = dd;
+      mostrarCar(carIdx < CARROSSEL.length ? carIdx : 0);
+      carTimer = setInterval(function(){ mostrarCar((carIdx + 1) % CARROSSEL.length); }, CARROSSEL_S*1000);
+    }
     for (var k=0; k<fila.length; k++){
       var f = fila[k], el = document.getElementById('p'+f.i);
       if (f.tipo === 'drive') carregar(f.i, f.id);
       else desenhar(el, f, (function(n){ return function(){ var q=document.getElementById('p'+n); if (q) q.className='pic'; }; })(f.i),
-                           (function(n, src){ return function(){ slotErro(n, 'Ficheiro não encontrado ou ilegível:<small>'+esc(src)+'</small>'); }; })(f.i, f.src));
+                           (function(n, src, did){ return function(){ slotErro(n, did ? 'Sem acesso ao ficheiro do Drive.<br>Verifique a partilha "Qualquer pessoa com o link".' : 'Ficheiro não encontrado:<small>'+esc(src)+'</small>'); }; })(f.i, f.src, f.id));
     }
   }
 
@@ -2572,6 +2613,9 @@ var qrcode = function() {
   var pdfjsLib = window['pdfjs-dist/build/pdf'] || window.pdfjsLib;
   if (pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.js';
   var docCache = {};
+
+  /* Imagem do ficheiro no Drive (PDF de 1 página, PNG ou JPG), em alta resolução */
+  function thumbDrive(id){ return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+DRIVE_RES; }
 
   function urlAbsoluto(rel){ var a = document.createElement('a'); a.href = rel; return a.href; }
   function comVersao(src){ return src + (src.indexOf('?') < 0 ? '?' : '&') + 'v=' + STAMP; }
@@ -2684,6 +2728,11 @@ var qrcode = function() {
 
   window.slotErro = function(i, msg){
     var el = document.getElementById('s'+i);
+    if (!el) {   /* carrossel: mostra o aviso dentro da própria página */
+      var p = document.getElementById('p'+i);
+      if (p) { p.className = 'pic'; p.innerHTML = '<div style="position:absolute;left:0;right:0;top:45%;text-align:center;font-size:22px;color:#9fb0bf">'+(msg||'Sem acesso ao ficheiro')+'</div>'; }
+      return;
+    }
     if (el) { el.className = 'slot r'+(i%2+1)+' err'; el.removeAttribute('id'); el.innerHTML = '<div><b>'+el.getAttribute('data-nome')+'</b>'+(msg || 'Sem acesso ao ficheiro.<br>Verifique a partilha "Qualquer pessoa com o link".')+'</div>'; }
   };
 
